@@ -1,0 +1,18 @@
+@import "master/var" , 
+        "master/main/class", 
+        "master/main/function";
+
+@import "master/components/button" , 
+        "master/components/form" ,
+        "master/components/text" ,
+        "master/components/avatar";
+
+@import "master/widgets/header",
+        "master/widgets/hero",
+        "master/widgets/auth",
+        "master/widgets/post";
+
+html {
+        margin: 0  ;
+        padding: 0 ;
+}

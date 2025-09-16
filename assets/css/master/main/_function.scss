@@ -1,0 +1,24 @@
+
+@mixin flex($justify, $align , $gap) {
+    display : flex ;
+    justify-content: $justify ;
+    align-items: $align ;
+    gap : $gap ;
+}
+@mixin transition(){
+    transition: ease-in-out 0.5s ;
+}
+@mixin grid($grid){
+    display: grid ;
+    grid-template-columns: repeat($grid, 1fr) ;
+    gap: $primary_space ;
+}
+@mixin afer(){
+    &::after {
+        content : "" ;
+        position: absolute ;
+        top: 0 ; left: 0 ; bottom : 0 ; right: 0 ;
+        background-color: $bg_opacity ;
+        z-index: 1 ;
+    }  
+}

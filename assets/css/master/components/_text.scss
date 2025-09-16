@@ -1,0 +1,244 @@
+.text {
+    text-transform: capitalize ;
+    &.section_text {
+        font-size: 40px ;
+        color: $primary_color;
+        font-weight: 600 ;
+    }
+    &.title_text {
+        font-size: 21px ;
+    }
+    &.primary_text {
+        font-size: $primary_size ;
+        color: $primary_text ;
+    }
+    &.secoundary_text {
+        font-size: $secoundary_size ;
+        color: $secoundary_text ;
+        line-height: 26px ;
+    }
+    &.small_text {
+        font-size: calc($secoundary_size - 1px);
+        color: $secoundary_text ;
+    }
+    &.light_text {
+        color: $white !important ;
+    }
+    &.line-height{
+        line-height: 26px ;
+    }
+    &.justify{
+        text-align: justify ;
+    }
+}
+.primary_color {
+    color: $primary_color ;
+}
+.secoundary_color {
+    color: $secoundary_color ;
+}
+
+.logo_text {
+    font-size: 40px ;
+    font-weight: bold ;
+    color: $primary_color;
+    margin-left: 20px;
+    letter-spacing: 1px ;
+    .span {
+        color: $secoundary_color ;
+    }
+}
+
+.container_cv {
+    padding: $primary_margin ;
+    background-color: $white ;
+    .content_cv {
+        @include flex(space-between, start, $primary_space) ;
+        position: relative ;
+        .navbar_cv {
+            width: calc(330px - $primary_space);
+            margin-top: 140px ;
+        }
+        .slach_content {
+            width: 1px ;
+            height: 1100px ;
+            margin: 20px 0;
+            background-color: $border ;
+            border-radius: 10px ;
+        }
+        .info_cv {
+            width: calc(100% - 330px);
+            margin-top: 20px ;
+        }
+    }
+}
+.space_profile {width: calc(340px - $primary_space); height: 100%}
+.start {
+    align-items: start !important ;
+}
+.header_cv {
+    height: 160px ;
+    background-color: $primary_color  ;
+    border-radius: $primary_radius ;
+    position: relative ;
+    @include flex(auto, end, 0) ;
+    .profile_cv {
+        position: absolute;
+        left: 60px ;
+        top: 50px ;
+        width: 180px ;
+        height: 180px ;
+        border: 10px solid $white ;
+        border-radius: 50%;
+        img {width: 100% ; height: 100% ; border-radius: 50%; z-index: 2 ; position: relative;}
+        &::before{
+            content: "";
+            position: absolute ;
+            width: 40px ;
+            height: 40px ;
+            border-radius: $secoundary_radius ;
+            bottom: calc(45% - 1px);
+            left: -50px ;
+            box-shadow: 20px 20px 0 $white ;
+            z-index: 1 ;
+        }
+        &::after{
+            content: "";
+            position: absolute;
+            width: 40px ;
+            height: 40px ;
+            border-radius: $secoundary_radius ;
+            bottom: calc(45% - 1px);
+            right: -50px ;
+            box-shadow: -20px 20px 0 $white;
+            z-index: 1 ;
+        }
+    }
+}
+.slash_header_cv {
+    width: 15px ;
+    height: 100px ;
+    margin-top: 60px ;
+    background-color: $white ;
+    position: relative;
+    border-radius: 10px 10px 0 0;
+    &::before{
+        content: "";
+        position: absolute ;
+        width: 30px ;
+        height: 30px ;
+        border-radius: $secoundary_radius ;
+        bottom: 0px ;
+        left: -30px ;
+        box-shadow: 15px 15px 0 $white ;
+        z-index: 1 ;
+    }
+    &::after{
+        content: "";
+        position: absolute;
+        width: 30px ;
+        height: 30px ;
+        border-radius: $secoundary_radius ;
+        bottom: 0;
+        right: -30px ;
+        box-shadow: -15px 15px 0 $white;
+        z-index: 1 ;
+    }
+}
+.information_profile {
+    margin:  20px ;
+    width: calc(100% - 360px);
+}
+// ===========================
+.box_nav_cv {
+    margin-bottom: 15px ;
+}
+.body_nav_cv {
+    @include grid(1) ;
+    gap: 10px ;
+    .item_body_nav {
+        &.flex {
+            @include flex(auto, start, 10px ) ;
+        }
+    }
+}
+// ==========================
+.mt_10 {
+    margin-top: 10px;
+}
+.title_cv {
+    text-transform: uppercase ;
+    letter-spacing: 2px ;
+    font-weight: 600 ;
+    color: $primary_color ;
+}
+.box_info_cv {
+    margin-bottom: 15px ;
+    &:last-child {
+        margin-bottom: 0;
+    }
+}
+.header_info_cv {
+    .icon_cv {
+        width: 35px ;
+        height: 35px ; 
+        @include flex(center, center, 0) ;
+        background-color: $bg_color ;
+        border: 1px solid $border ;
+        border-radius: $primary_radius ;
+    }
+    
+}
+.body_info_cv {
+    margin-left: 40px ;
+    .date_cv {
+        border-radius: $primary_radius ;
+        padding: 3px 8px ;
+        background-color: $primary_color ;
+        color: $white ;
+        max-width: max-content !important;
+    }
+}
+.item_body_cv {
+    margin-bottom: 8px ;
+}
+.item_body {
+    @include flex(auto, start, $primary_space) ;
+    &.ex {width: calc(100% - 160px ) !important;}
+    .text {
+        width: calc(100% - 35px);
+    }
+}
+.count_cv {
+    width: 20px ;
+    height: 20px ;
+    @include flex(center, center, 0) ;
+    background-color: $primary_color !important;
+    border-radius: 50% ;
+    color: $white ;
+}
+.competents {
+    @include grid(2) ;
+}
+
+.progress {
+    position: relative;
+    height: 10px ;
+    background-color: $bg_color ;
+    border-radius: $primary_radius ;
+    margin-top: 8px ;
+    overflow: hidden;
+    .count_progress {
+        height: 100% ;
+        // border-radius: $primary_radius ;
+        background-color: $primary_color ;
+    }
+}
+
+
+.footer_cv {
+    height: 50px ;
+    margin-top: 60px ;
+    border-radius: $primary_radius ;
+    background-color: $primary_color;
+}

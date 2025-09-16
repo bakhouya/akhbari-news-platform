@@ -1,0 +1,128 @@
+
+.header_primary {
+    position: fixed ;
+    top: 0px ;
+    left: 0px ;
+    right: 0px ;
+    background-color: $white;
+    z-index: 100 ;
+    padding: 0 $body_margin ;
+    border-bottom: 1px solid $border ;
+    z-index: 100;
+}
+.canvas_header {
+    width: 400px ;
+    height: 500px ;
+    background-color: $primary_color  ;
+    border-radius:  100px ;
+    position: absolute ;
+    top: -240px ;
+    left: -160px  ;
+    transform: rotate(75deg);
+    z-index: 50;
+    .item_canvas {
+        width: 90% ;
+        height: 90% ;
+        border: 2px solid $primary_color_2 ;
+        border-radius:  90px ;
+        margin: 5%;
+    }
+}
+.box_search_header {
+    border-radius: $primary_radius ;
+    padding: 0 3px ;
+    width: 700px ;
+    border: 1px solid $border ;
+    position: relative ;
+    input {
+        border: 0 ; outline: 0 ;
+        height: $h_form ;
+        width: 90% ;
+        border-radius: $secoundary_radius ;
+        background-color: transparent ;
+        font-family: $family_font ;
+        padding: 0 $primary_padding;
+        &::placeholder {
+            font-size: $secoundary_size ;
+        }
+    }
+}
+.container_header {
+    z-index: 100;
+    position: relative;
+}
+.header_top {
+    height: 50px ;
+    .item_link_header_top {
+        position: relative;
+        cursor: pointer;
+        height: 40px ;
+        @include flex(center, center, 6px) ;
+        &:hover , &.active {
+           &::after {
+            width: 100% ;
+            left: 0 ;
+           }
+           .dropList_itemHeader {
+                top: 45px ;
+                opacity: 1;
+                display: block ;
+           }
+        } 
+        &::after{
+            @include transition() ;
+            content: "";
+            position: absolute;
+            width: 0 ;
+            height: 4px ;
+            border-radius: 10px ;
+            bottom: -6px ;
+            left: 50% ;
+            background-color: $primary_color ;
+        }
+    }
+}
+.header_bottom {
+    height: 60px ;
+    @include flex(space-between, center, 5px) ;
+    border-bottom: 1px solid $border ;
+}
+.action_header {
+    @include flex(auto, center, $primary_padding) ;
+}
+.dropList_itemHeader {
+    @include transition();
+    position: absolute;
+    width: 300px ;
+    border-radius: $primary_radius ;
+    background-color: $white;
+    box-shadow: 0 0 30px 0 $bg_color ;
+    border: 1px solid $border;
+    top: 100px ;
+    right: 0 ;
+    padding : 4px ;
+    top: 200px ;
+    opacity: 0 ;
+    display: none ;
+    .item_dropList {
+        padding: 10px ;
+        border-radius: $primary_radius;
+        display: block;
+        .icon_list {
+            height: 30px ;
+            width: 30px ;
+            border-radius: $primary_radius;
+            color: $primary_color ;
+            background-color: $primary_color_2;
+        }
+    }
+}
+
+
+
+.slash {
+    width: 3px ;
+    height: 13px ;
+    background-color: $bg_color ;
+}
+

@@ -1,0 +1,278 @@
+.primary_hero {
+    position: relative;
+    @include flex(space-between, center, calc($primary_space - 6px)) ;
+    margin-top: calc(110px + $primary_space);
+    padding: 0 $body_margin ;
+    .slider_primary {
+        width: calc(100% - 400px) ;
+        border-radius: $primary_radius;
+        position: relative ;
+        .owl-dots {
+            @include flex(center, end, $primary_padding) ;
+            position: absolute ;
+            bottom: 0 ;
+            width:  30% ;
+            height: 35px ;
+            left: 20% ;
+            right: 20% ;
+            transform: translateX(-50%) !important;
+            background-color: $white;
+            border-radius: $secoundary_radius $secoundary_radius 0 0;
+            z-index: 2;
+            &::before{
+                content: "";
+                position: absolute;
+                width: 34px ;
+                height: 34px ;
+                border-radius: $secoundary_radius ;
+                bottom: 0px ;
+                left: -33px ;
+                box-shadow: 17px 17px 0 $white ;
+                z-index: -1 ;
+            }
+            &::after{
+                content: "";
+                position: absolute;
+                width: 34px ;
+                height: 34px ;
+                border-radius: $secoundary_radius ;
+                bottom: 0px ;
+                right: -33px ;
+                box-shadow: -17px 17px 0 $white;
+                z-index: -1 ;
+            }
+            .owl-dot {
+                border: 0 ;
+                outline: 0 ;
+                width: 13px ;
+                height: 13px ;
+                border-radius: $secoundary_radius ;
+                background-color: $grey ;
+                color: transparent ;
+                cursor: pointer ;
+                @include transition() ;
+                @include flex(center, center, 0) ;
+                &.active {
+                    width: 30px ;
+                    background-color: $primary_color ;
+                }
+            }
+        }
+        .ow-nav {
+            display: none ;
+        }
+        
+    }
+    .container_slider {
+        height: $h_slider ;
+        border-radius: $primary_radius;
+        position: relative ;
+        overflow: hidden;
+        .content_slider {
+            z-index: 3 ;
+            position: relative ;
+            text-align: center ;
+            padding: 40px $body_margin ;
+        }
+        &::after {
+            content : "" ;
+            position: absolute ;
+            top: 0 ; left: 0 ; bottom : 0 ; right: 0 ;
+            background-color: $bg_opacity ;
+            z-index: 1 ;
+        }  
+    }
+}
+.nows_box {
+    @include grid(1) ;
+    gap : $primary_space ;
+    width: 400px ;
+    .item_box {
+        height: calc(calc($h_slider - $primary_space) / 2);
+        @include flex(center, center, 0) ;
+        border-radius: $primary_radius;
+        position: relative;
+        overflow: hidden ;
+        &::after {
+            content : "" ;
+            position: absolute ;
+            top: 0 ; left: 0 ; bottom : 0 ; right: 0 ;
+            background-color: $bg_opacity ;
+            z-index: 1 ;
+        }
+    }
+    .content_box {
+        z-index: 3;
+        position: relative ;
+        text-align: center ;
+        padding: 10px 30px ;
+    }
+}
+
+.headline_primary {
+    text-align: center;
+    margin-bottom: $primary_space;
+}
+.wrapper_menu {
+    
+    background-color: $bg_color ;
+    margin: 30px 0 ;
+    padding: $primary_margin $body_margin ;
+    .content_menu {
+        @include grid(4) ;
+    }
+    .item_menu {
+        padding: 0px;
+        background-color: $white;
+        border-radius: $primary_radius ;
+        text-align: center;
+        cursor: pointer;
+        @include transition() ;
+        img {
+            width: 100%;
+            height: 80px ;
+            border-radius: $primary_radius ;
+            margin: auto ;
+        }
+        .primary_text {
+            margin: $primary_padding ;
+        }
+        &:hover {
+            transform: scale(1.04) ;
+        }
+    }
+}
+// ==================
+.wrapper_posts {
+    padding: 0 $body_margin ;
+    margin-bottom: $primary_space;
+    .items_posts {
+        @include grid(3) ;
+        margin-top: $primary_margin ;
+        .header_post {
+            position: relative;
+            height: 250px ;
+            width: 100% ;
+            overflow: hidden;
+            border-radius: $primary_radius;
+            img {
+                @include transition() ;
+                height: 250px ;
+                width: 100% ;
+            }
+            // &::after {
+            //     content : "" ;
+            //     position: absolute ;
+            //     top: 0 ; left: 0 ; bottom : 0 ; right: 0 ;
+            //     background-color: $bg_opacity ;
+            //     z-index: 1 ;
+            // }  
+        }
+        .body_post {
+            margin: 10px 0;
+        }
+        .item_post:hover {
+            img {
+                transform: scale(1.07);
+            }
+        }
+    }
+}
+.pagination_primary {
+    border: 1px solid $border ;
+    margin: $primary_space 0;
+    border-radius: $primary_radius ;
+    .btn_pagination {
+        height: 50px ;
+        width: 80px ;   
+        &.priv {
+            border-left: 1px solid $border ;
+        }
+        &.next {
+            border-right: 1px solid $border ;
+        }
+    }
+    .item_index_pagination {
+        width: 40px ;
+        height: 40px ;
+        background-color: $bg_color;
+        border-radius: $primary_radius;
+        &.active {
+            background-color: $primary_color;
+            border: 1px solid transparent ;
+            color: $white ;
+        }
+    }
+}
+.subscribe_box {
+    margin: $primary_space $body_margin ;
+    border-radius: $primary_radius ;
+    background-color: $primary_color ;
+    padding: $primary_margin ;
+    .headline_box {
+        text-align: center ;
+    }
+    .form_subscribe{
+        background-color: $white ;
+        border-radius: $primary_radius ;
+        @include flex(space-between, center, 0) ;
+        padding: 4px ;
+        input {
+            border: 0 ; outline: 0;
+            background-color: transparent ;
+            width: 100% ; height: $h_form ;
+            padding: 0 $primary_padding ;
+            font-size: $secoundary_size;
+            font-family: $family_font ;
+        }
+    }
+}
+.footer_primary {
+    background-color: $bg_color ;
+    padding: $primary_margin $body_margin;
+    .footer_logo {
+        padding: 10px ;
+        background-color: $white ;
+        border-radius: $primary_radius ;
+        margin-bottom: 10px ;
+    }
+    .content_footer {
+        @include flex(space-between, start, $primary_space) ;
+        .box_footer {
+            &:first-child {
+                width: calc(100% / 2.5) ;
+            }
+        }
+    }
+}
+.bottom_footer {
+    padding: 10px $body_margin;
+    background-color: black;
+}
+
+.notification_primary {
+    width: 340px ;
+    position: fixed;
+    bottom: 40px ;
+    right: 40px  ;
+    box-shadow: 0 0 20px 0 $grey;
+    border-radius: $primary_radius;
+    background-color: $white ;
+    padding : $primary_padding ;
+    z-index: 120 ;
+    cursor: pointer;
+    display: none;
+    .content_nofification{
+        @include flex(auto, start, $primary_space) ;
+    }
+    img {
+        width: 80px ;
+        height: 80px ;
+        border-radius: $primary_radius;
+    }
+    .close_notification {
+        position: absolute;
+        top: 10px ;
+        left: 10px ;
+    }
+}

@@ -1,0 +1,80 @@
+.container_auth_page {
+    height: 100vh ;
+    position: relative ;
+    @include flex(space-between, center, 0) ;
+    .img_section_auth {
+        height: 100% ;
+        width: 50%;
+    }
+}
+.wrapper_auth_primary {
+    width: 50%;
+    @include flex(center, center, 0) ;
+}
+.logo_primary_auth {
+    font-size: 50px ;
+    font-weight: box ;
+    text-align: center ;
+}
+.form_auth {
+    @include grid(1) ;
+    border: 1px solid $border;
+    border-radius: $primary_radius;
+    padding: $primary_margin ;
+    width: 350px ;
+    position: relative;
+}
+.box_form_primary {
+    .input_form {
+        height: calc($h_form + 8px) ;
+        width: 100% ;
+        border-radius: $primary_radius ;
+        background-color: $white ;
+        position: relative ;
+        @include flex(space-between, center, 0) ;
+        border: 1px solid $border ;
+        input {
+            border: 0 ;
+            outline: 0 ;
+            background-color: transparent ;
+            height: 100% ;
+            width: 100% ;
+            padding: 0 20px ;
+            font-family: $family_font !important;
+            &::placeholder {
+                font-size: $small_size;
+            }
+        }
+        &.error_input {
+            border: 1px solid $danger_color ;
+        }
+        .toggle_password {
+            height: 40px ;
+            margin: 2px 10px 0 10px;
+            cursor: pointer;
+            @include flex(center, center, 0) ;
+        }
+    }
+    .error_field {
+        font-size: $secoundary_size ;
+        color: $danger_color ;
+        margin-top: 5px;
+    }
+    .label_input_text {
+        display: block;
+        margin-bottom: 10px ;
+        // text-transform: capitalize;
+    }
+}
+
+.checkbox_box {
+    .checked_succsess {
+        width: 14px ;
+        height: 14px ;
+        border: 1px solid $border;
+        border-radius: $primary_radius ;
+    }
+    input:checked + .checked_succsess {
+        background: $primary_color ;
+    }
+}

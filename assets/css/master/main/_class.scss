@@ -1,0 +1,110 @@
+body {
+    overflow-x: hidden;
+    font-family: $family_font ;
+    font-size: $primary_size ;
+    background-color: $white ;
+    color: $primary_text ;
+    font-weight: 550;
+    margin: 0 ;
+    padding: 0;
+    // height: 2000px ;
+}
+a{
+    text-decoration: none ;
+    &.btn {
+        display: inline-flex;
+    }
+}
+img{
+    object-fit: cover;
+    &.absolute {
+        position: absolute ;
+        top: 0 ; left: 0 ; bottom : 0 ; right: 0 ;
+        height: 100% ;
+        width: 100% ;
+        z-index: 1 ;
+    }
+}
+p, h1 , h2, h3, h4, h5, h6 {
+    font-family: $family_font ;
+}
+
+
+
+// ====================flex================
+.flex_auto {
+    display : flex !important;
+    justify-content: auto ;
+    align-items: center ;
+    gap : $primary_space ;
+    &.gap_8{
+        gap : 8px ;
+    }
+}
+.flex_between {
+    display : flex !important;
+    justify-content: space-between ;
+    align-items: center ;
+    gap : $primary_space;
+}
+// ====================flex================
+.hr_primary {
+    height: 1px ;
+    background-color: $border ;
+    margin: 13px 0 ;
+    &.gray {
+        background-color: $border ;
+    }
+}
+.svg_light {
+    color: $white ;
+    &.fill {fill: $white !important;}
+}
+// ====================================classes================
+.container {
+    padding: 0 $body_margin;
+}
+.hover_bg {
+    &:hover {
+        background-color: $bg_color;
+    }
+}
+.link_hover {
+    color: $secoundary_text ;
+    &:hover {
+        color: $primary_color ;
+    }
+}
+.mt_padding {
+    margin-top: 10px;
+}
+.w_100 {
+    width: 100% ;
+}
+.center {
+    text-align: center;
+}
+.pointer {
+    cursor: pointer;
+}
+.scroll{
+    position: relative ;
+    &::-webkit-scrollbar{
+        width : 8px ;
+    }
+    &::-webkit-scrollbar-track {
+        background: transparent ;
+        border-radius: $primary_radius ;
+    }
+    &::-webkit-scrollbar-thumb {
+        background: $grey ;
+        border-radius: $primary_radius  ;
+        // @include transition() ;
+    }
+    &:hover {
+        &::-webkit-scrollbar-thumb {
+            border-radius: $primary_radius  ;
+        }
+    }
+}
+
